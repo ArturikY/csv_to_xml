@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  
+  <!-- Корневой элемент -->
+  <xs:element name="moscow_data">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="metadata" type="metadataType"/>
+        <xs:element name="records">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="bunker" type="bunkerType" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Тип метаданных -->
+  <xs:complexType name="metadataType">
+    <xs:sequence>
+      <xs:element name="source" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="total_records" type="xs:positiveInteger"/>
+      <xs:element name="generated_at" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
